@@ -1,0 +1,111 @@
+:root {
+  --fundo: #faf4ea;
+  --cartao: #ffffff;
+  --texto: #2b1d14;
+  --suave: #6b5546;
+  --destaque: #9a3b12;
+  --linha: #8c7a6b;
+  color-scheme: light;
+}
+
+:root[data-tema="escuro"] {
+  --fundo: #1b140f;
+  --cartao: #271d16;
+  --texto: #f6ecdf;
+  --suave: #cdbaa8;
+  --destaque: #ffae7a;
+  --linha: #8d7a6a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.topo, main, footer {
+  width: min(62rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.topo { padding-block: 2.5rem 1.5rem; }
+.topo h1 {
+  margin: 0.25rem 0;
+  font: 700 clamp(2.25rem, 8vw, 4rem)/1.05 Georgia, serif;
+  color: var(--destaque);
+}
+.selo {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+
+.pular { position: absolute; left: -999rem; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--cartao); padding: 0.5rem 1rem; }
+
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+
+.filtros { display: grid; gap: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .busca label { font-weight: 600; margin-bottom: 0.35rem; }
+.busca { display: grid; }
+
+input[type="search"], .botao-tema {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  background: var(--cartao);
+  color: inherit;
+  font: inherit;
+}
+.botao-tema { cursor: pointer; }
+
+.opcoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--cartao);
+  cursor: pointer;
+}
+.opcoes input { accent-color: var(--destaque); }
+
+.contagem { color: var(--suave); }
+
+.itens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.itens li {
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  background: var(--cartao);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.14);
+}
+.nome { margin: 0; font-size: 1.15rem; }
+.descricao, .marcas { margin: 0.3rem 0; color: var(--suave); }
+.marcas { font-size: 0.85rem; }
+.preco { margin: 0.5rem 0 0; font-weight: 700; color: var(--destaque); }
+
+footer { padding-block: 2rem; color: var(--suave); font-size: 0.9rem; }
+
+@media (min-width: 48rem) {
+  .filtros { grid-template-columns: 1fr 1fr; }
+  .busca { grid-column: 1 / -1; }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "cardapio-acessivel",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

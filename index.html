@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cardápio de demonstração, responsivo e acessível, de uma padaria fictícia.">
+  <title>Padaria Órbita | Cardápio (demonstração)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+
+  <header class="topo">
+    <p class="selo">Demonstração com dados fictícios</p>
+    <h1>Padaria Órbita</h1>
+    <p>Pão de fermentação lenta, café coado na hora e doces do dia.</p>
+    <button type="button" id="tema" class="botao-tema" aria-pressed="false">Tema escuro</button>
+  </header>
+
+  <main id="cardapio" tabindex="-1">
+    <form class="filtros" id="filtros" role="search" aria-label="Filtrar o cardápio">
+      <div class="busca">
+        <label for="busca">Buscar no cardápio</label>
+        <input type="search" id="busca" autocomplete="off" placeholder="Ex.: café, queijo">
+      </div>
+
+      <fieldset>
+        <legend>Categoria</legend>
+        <div class="opcoes" id="categorias"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferências</legend>
+        <div class="opcoes">
+          <label><input type="checkbox" id="vegano"> Vegano</label>
+          <label><input type="checkbox" id="semLactose"> Sem lactose</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="contagem" id="contagem" role="status"></p>
+    <ul class="itens" id="itens"></ul>
+
+    <noscript>
+      <p>Este cardápio precisa de JavaScript para mostrar os itens.</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <p>Projeto de demonstração. A padaria, os itens e os preços não existem.</p>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="filtro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
